@@ -23,7 +23,13 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
       id: 'users',
       label: 'Users',
       icon: 'bi-people',
-      description: 'Manage learners and instructors'
+      description: 'Manage learners and users'
+    },
+    {
+      id: 'instructors',
+      label: 'Instructors',
+      icon: 'bi-person-badge',
+      description: 'Manage instructors and assignments'
     },
     {
       id: 'bookings',
@@ -48,6 +54,12 @@ const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
       label: 'Settings',
       icon: 'bi-gear',
       description: 'System configuration and preferences'
+    },
+    {
+      id: 'realtime-demo',
+      label: 'Real-Time Demo',
+      icon: 'bi-broadcast',
+      description: 'Live Socket.IO communication demo'
     }
   ];
 

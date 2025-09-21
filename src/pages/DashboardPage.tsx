@@ -3,10 +3,12 @@ import DashboardSidebar from '../components/dashboard/DashboardSidebar';
 import DashboardHeader from '../components/dashboard/DashboardHeader';
 import DashboardOverview from '../components/dashboard/DashboardOverview';
 import UserManagement from '../components/dashboard/UserManagement';
+import InstructorManagement from '../components/dashboard/InstructorManagement';
 import BookingManagement from '../components/dashboard/BookingManagement';
 import FormManagement from '../components/dashboard/FormManagement';
 import ContentManagement from '../components/dashboard/ContentManagement';
 import SettingsManagement from '../components/dashboard/SettingsManagement';
+import RealTimeAssignmentDemo from '../components/demo/RealTimeAssignmentDemo';
 
 const DashboardPage: React.FC = () => {
   const [activeSection, setActiveSection] = useState('overview');
@@ -18,6 +20,8 @@ const DashboardPage: React.FC = () => {
         return <DashboardOverview />;
       case 'users':
         return <UserManagement />;
+      case 'instructors':
+        return <InstructorManagement />;
       case 'bookings':
         return <BookingManagement />;
       case 'forms':
@@ -26,6 +30,8 @@ const DashboardPage: React.FC = () => {
         return <ContentManagement />;
       case 'settings':
         return <SettingsManagement />;
+      case 'realtime-demo':
+        return <RealTimeAssignmentDemo />;
       default:
         return <DashboardOverview />;
     }
