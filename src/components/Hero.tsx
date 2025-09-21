@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import Button from './Button';
 
 const Hero: React.FC = () => {
@@ -6,11 +6,11 @@ const Hero: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   
-  const texts = [
+  const texts = useMemo(() => [
     'Find Your Perfect Driving Instructor in the UK',
     'Pass Your Test with Expert Guidance',
     'Learn to Drive with Confidence'
-  ];
+  ], []);
 
   useEffect(() => {
     const currentText = texts[currentIndex];

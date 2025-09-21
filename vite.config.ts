@@ -6,6 +6,11 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    allowedHosts: [
+      'localhost',
+      '127.0.0.1',
+      '5173-2c7fde1ac110-web.clackypaas.com'
+    ],
     hmr: {
       overlay: false
     }

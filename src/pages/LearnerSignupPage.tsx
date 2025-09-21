@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
+import { formSubmissionService } from '../services/formSubmissionService';
 
 const LearnerSignupPage: React.FC = () => {
   const [currentStep, setCurrentStep] = useState(1);
@@ -77,10 +78,47 @@ const LearnerSignupPage: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitErrors, setSubmitErrors] = useState<Record<string, string>>({});
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Learner signup:', formData);
+    setIsSubmitting(true);
+    setSubmitErrors({});
+
+    // Validate form data
+    const validation = formSubmissionService.validateLearnerForm(formData);
+    
+    if (!validation.isValid) {
+      setSubmitErrors(validation.errors);
+      setIsSubmitting(false);
+      return;
+    }
+
+    try {
+      const result = await formSubmissionService.submitForm({
+        formType: 'learner_inquiry',
+        name: `${formData.firstName} ${formData.lastName}`,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.learningGoals,
+        formData: formData,
+        submissionSource: 'learner_signup_page'
+      });
+
+      if (result.success) {
+        setSubmitSuccess(true);
+        // Reset form
+        setCurrentStep(1);
+      } else {
+        setSubmitErrors({ general: result.message });
+      }
+    } catch (error) {
+      setSubmitErrors({ general: 'An unexpected error occurred. Please try again.' });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const renderStep = () => {
@@ -526,6 +564,38 @@ const LearnerSignupPage: React.FC = () => {
       {/* Form Content */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="bg-white rounded-xl shadow-lg p-8">
+          {/* Success Message */}
+          {submitSuccess && (
+            <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+              <div className="flex items-center">
+                <i className="bi bi-check-circle-fill text-green-600 text-xl mr-3"></i>
+                <div>
+                  <h3 className="text-green-800 font-medium">Registration Submitted Successfully!</h3>
+                  <p className="text-green-600 text-sm mt-1">
+                    Thank you for registering! We will review your application and contact you soon.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Error Messages */}
+          {Object.keys(submitErrors).length > 0 && (
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+              <div className="flex items-start">
+                <i className="bi bi-exclamation-triangle-fill text-red-600 text-xl mr-3 mt-0.5"></i>
+                <div className="flex-1">
+                  <h3 className="text-red-800 font-medium mb-2">Please correct the following errors:</h3>
+                  <ul className="text-red-600 text-sm space-y-1">
+                    {Object.entries(submitErrors).map(([field, error]) => (
+                      <li key={field}>• {error}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
+
           <form onSubmit={handleSubmit}>
             {renderStep()}
             
@@ -558,10 +628,20 @@ const LearnerSignupPage: React.FC = () => {
                 ) : (
                   <Button
                     type="submit"
+                    disabled={isSubmitting}
                     className="bg-gradient-primary hover:bg-gradient-primary-hover"
                   >
-                    <i className="bi bi-person-plus mr-2"></i>
-                    Create Account
+                    {isSubmitting ? (
+                      <>
+                        <i className="bi bi-arrow-clockwise animate-spin mr-2"></i>
+                        Creating Account...
+                      </>
+                    ) : (
+                      <>
+                        <i className="bi bi-person-plus mr-2"></i>
+                        Create Account
+                      </>
+                    )}
                   </Button>
                 )}
               </div>

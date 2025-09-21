@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage';
 import InstructorSignupPage from './pages/InstructorSignupPage';
 import SignInPage from './pages/SignInPage';
 import LearnerSignupPage from './pages/LearnerSignupPage';
+import DashboardPage from './pages/DashboardPage';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route path="/instructor-signup" element={<InstructorSignupPage />} />
           <Route path="/signin" element={<SignInPage />} />
           <Route path="/learner-signup" element={<LearnerSignupPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
         </Routes>
       </div>
     </Router>
